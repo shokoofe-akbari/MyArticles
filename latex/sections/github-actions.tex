@@ -1,0 +1,23 @@
+\section{What the workflow teaches}
+
+The workflow file lives at
+\texttt{.github/workflows/build-latex.yml}. Its main ideas are:
+
+\begin{enumerate}
+  \item An \emph{event} such as \texttt{push} triggers the workflow.
+  \item A \emph{job} runs on a fresh Ubuntu runner.
+  \item Each \emph{step} checks out, compiles, uploads, or commits a file.
+  \item The built-in \texttt{GITHUB\_TOKEN} receives only the declared
+        \texttt{contents: write} permission.
+  \item A condition prevents pull requests from writing to the repository.
+\end{enumerate}
+
+The simplified pipeline is:
+
+\begin{lstlisting}
+push -> checkout -> compile -> upload artifact -> commit PDF
+\end{lstlisting}
+
+The generated-PDF path is ignored by the \texttt{push} trigger. Together with
+the \texttt{[skip ci]} commit message, this prevents a generated commit from
+starting an endless workflow loop.

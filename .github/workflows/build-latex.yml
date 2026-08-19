@@ -1,0 +1,61 @@
+name: Build LaTeX PDF
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/main.pdf"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: latex
+          latexmk_use_xelatex: false
+
+      - name: Copy PDF to docs
+        run: |
+          mkdir -p docs
+          cp latex/main.pdf docs/main.pdf
+
+      - name: Upload PDF as workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: workshop-pdf-${{ github.run_number }}
+          path: docs/main.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit updated PDF to repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [[ -z "$(git status --porcelain -- docs/main.pdf)" ]]; then
+            echo "PDF has not changed; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/main.pdf
+          git commit -m "build: update compiled PDF [skip ci]"
+          git push

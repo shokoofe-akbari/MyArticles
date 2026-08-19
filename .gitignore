@@ -1,0 +1,13 @@
+# LaTeX intermediate files
+latex/*.aux
+latex/*.fdb_latexmk
+latex/*.fls
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.synctex.gz
+latex/main.pdf
+
+# OS/editor files
+.DS_Store
+.vscode/
