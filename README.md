@@ -1,51 +1,39 @@
-<!-- 
-GitHub README for Mathematical Modeling LaTeX Project
-This file provides comprehensive instructions for compiling and utilizing the LaTeX document.
-Ensure all prerequisites are met before attempting to build the main.tex file.
--->
-
 # Mathematical Modeling of Reaction-Diffusion Systems
 
-This repository contains the LaTeX source code for a fundamental mathematical model describing reaction-diffusion processes within cellular dynamics, including deterministic and stochastic extensions.
+How can a concentration change in both space and time? This small LaTeX example introduces a reaction-diffusion equation for cellular dynamics, a logistic reaction term, and a stochastic extension. It is an educational mathematical manuscript template, not a numerical solver or a report of experimental validation.
 
-## Prerequisites
+## Build the PDF
 
-To compile the LaTeX document, you require a standard TeX distribution. Recommended distributions include:
-- TeX Live (Linux/Windows)
-- MacTeX (macOS)
-- MiKTeX (Windows/macOS/Linux)
+Use a TeX distribution with `latexmk` and pdfLaTeX (TeX Live, MacTeX, or MiKTeX). The document requires `amsmath`, `amssymb`, and `geometry`.
 
-Required LaTeX packages:
-- amsmath
-- amssymb
-- geometry
+Clone the repository and run the following from its root:
 
-## Project Structure
+```sh
+cd latex
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
 
-- main.tex : The primary LaTeX source file containing the manuscript.
-- README.md : Documentation and compilation instructions.
+Open `latex/main.pdf` in your PDF viewer after the build completes. This command works with TeX Live 2024 on Windows; the checked-in source produced a two-page PDF. If using a LaTeX editor, select [latex/main.tex](latex/main.tex) as the root document.
 
-## Compilation Instructions
+On Linux or macOS with GNU Make (and on Windows through an appropriate Unix-style shell), the repository also supplies:
 
-You can compile the document using standard command-line tools or LaTeX editors such as TeXStudio, Overleaf, or VS Code with LaTeX Workshop.
+```sh
+make build
+```
 
-### Using Command Line
+This compiles the document and copies the PDF to `docs/main.pdf`. To use Overleaf, upload the `latex/` directory and set `main.tex` as the main document.
 
-Execute the following command in your terminal within the project directory:
+## Repository layout
 
-pdflatex main.tex
+| Path | Purpose |
+| --- | --- |
+| [latex/main.tex](latex/main.tex) | Reaction-diffusion example and stochastic extension |
+| [Makefile](Makefile) | Build and clean targets |
+| [Build LaTeX PDF workflow](.github/workflows/build-latex.yml) | Compiles on pull requests and pushes to `master` |
+| [docs/](docs/) | Local destination for the compiled PDF |
 
-To ensure references are properly linked, you may need to run the command multiple times:
-
-pdflatex main.tex
-pdflatex main.tex
-
-### Using Overleaf
-
-1. Create a new project in Overleaf.
-2. Upload the main.tex file.
-3. Click Recompile to generate the PDF output.
+The workflow stores its PDF as a downloadable artifact on the [Actions page](https://github.com/shokoofe-akbari/MyArticles/actions). The root source does not include a data set, simulation script, parameter calibration, or numerical results. The example uses a placeholder author field; replace it in your own document rather than treating the template as a published paper.
 
 ## License
 
-This project is provided for educational and research purposes.
+The repository includes an [MIT license](LICENSE). See that file for the existing copyright notice.
